@@ -19,6 +19,7 @@ export default function Home() {
     <>
       <Head>
         <title>Neuroculas — Mashiur Rahman Tonmoy</title>
+        <meta name="google-site-verification" content="X0R4jfC1bOKy9XG3a5l9pPpPk1J6dtQstr3guZpE5yI" />
         <meta name="description" content="AI Automation Developer & Full Stack Engineer. Building intelligent systems that solve real-world problems." />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
