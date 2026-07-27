@@ -441,3 +441,4 @@ export default function CredentialsFounder() {
       `}</style>
     </section>
   );
+}
