@@ -406,8 +406,38 @@ export default function CredentialsFounder() {
           .ncf-list-item {
             font-size: 16px;
           }
+           .ncf-contacts {
+             flex-direction: column;
+             gap: 8px;
+           }
+         }
+        @media (max-width: 600px) {
+          .ncf-section {
+            padding: 48px 12px;
+          }
+          .ncf-title {
+            font-size: 24px;
+          }
+          .ncf-subtitle {
+            font-size: 15px;
+          }
+          .ncf-grid {
+            grid-template-columns: 1fr;
+            gap: 24px;
+          }
+          .ncf-card {
+            padding: 24px 16px;
+          }
+          .ncf-name {
+            font-size: 22px;
+          }
+          .ncf-cert-title {
+            font-size: 26px;
+          }
+          .ncf-list-item {
+            font-size: 14px;
+          }
         }
       `}</style>
     </section>
   );
-}
