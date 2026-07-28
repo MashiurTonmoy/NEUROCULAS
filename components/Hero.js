@@ -5,10 +5,10 @@ export default function Hero() {
     <section className="hero" id="home">
       <div className="wrap">
         <div>
+          <h1>Modern Software That Simplifies Business.</h1>
           <div style={{ color: "#117dea" }}>
             Building the Future of Business Software
           </div>
-          <h1>Modern Software That Simplifies Business.</h1>
           <p className="lead">
             Neuroculas builds modern SaaS solutions that help startups,
             educational institutions, and factories manage operations
