@@ -27,7 +27,7 @@ const ACHIEVEMENTS = [
 
 export default function CredentialsFounder() {
   return (
-    <section className="ncf-section">
+    <section id="founder" className="ncf-section">
       <div className="ncf-wrap">
 
         <div className="ncf-eyebrow">
