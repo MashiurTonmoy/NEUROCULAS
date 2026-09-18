@@ -265,10 +265,6 @@ export default function Home() {
           name="google-site-verification"
           content="889-_SnOSOH_IRXpNMuyB_-Oqm_qqGgDW_oyxpqn-A8"
         />
-        <meta
-          name="google-site-verification"
-          content="X0R4jfC1bOKy9XG3a5l9pPpPk1J6dtQstr3guZpE5yI"
-        />
 
         {/* ── Open Graph / Facebook / LinkedIn / WhatsApp ── */}
         <meta property="og:type" content="website" />
