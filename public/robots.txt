@@ -1,0 +1,18 @@
+# https://www.robotstxt.org/robotstxt.html
+
+# Allow all crawlers full access
+User-agent: *
+Allow: /
+
+# Specific Google bot directives
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+# Bing bot
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+# Sitemap location
+Sitemap: https://neuroculas.netlify.app/sitemap.xml
