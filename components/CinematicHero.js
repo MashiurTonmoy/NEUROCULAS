@@ -1,20 +1,17 @@
 import React, { useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { Float, Sphere, MeshDistortMaterial } from '@react-three/drei';
+import dynamic from 'next/dynamic';
+
+const Canvas = dynamic(() => import('@react-three/fiber').then((mod) => mod.Canvas), { ssr: false });
+const Sphere = dynamic(() => import('@react-three/drei').then((mod) => mod.Sphere), { ssr: false });
+const MeshDistortMaterial = dynamic(() => import('@react-three/drei').then((mod) => mod.MeshDistortMaterial), { ssr: false });
+const Float = dynamic(() => import('@react-three/drei').then((mod) => mod.Float), { ssr: false });
 
 function AnimatedSphere() {
   const meshRef = useRef();
 
-  useFrame((state) => {
-    if (meshRef.current) {
-      meshRef.current.rotation.x = state.clock.getElapsedTime() * 0.2;
-      meshRef.current.rotation.y = state.clock.getElapsedTime() * 0.3;
-    }
-  });
-
   return (
     <Float speed={2} rotationIntensity={1} floatIntensity={2}>
-      <Sphere ref={meshRef} args={[1, 100, 200]} scale={2}>
+      <Sphere args={[1, 100, 200]} scale={2}>
         <MeshDistortMaterial
           color="#3b82f6"
           attach="material"
