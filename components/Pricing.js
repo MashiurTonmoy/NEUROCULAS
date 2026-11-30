@@ -1,3 +1,6 @@
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import ScrollTrigger from "gsap/ScrollTrigger";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 
 const STARTER_FEATURES = [
@@ -15,8 +18,36 @@ const FULL_SYSTEM_FEATURES = [
 ];
 
 export default function Pricing() {
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        el.querySelectorAll(".price-card"),
+        { opacity: 0, scale: 0.95, y: 30 },
+        {
+          opacity: 1,
+          scale: 1,
+          y: 0,
+          stagger: 0.15,
+          duration: 0.8,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 80%",
+          },
+        }
+      );
+    }, el);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section id="pricing">
+    <section id="pricing" ref={containerRef}>
       <div className="wrap">
         <div className="section-head center">
           <div className="eyebrow" style={{ justifyContent: "center" }}>Pricing</div>

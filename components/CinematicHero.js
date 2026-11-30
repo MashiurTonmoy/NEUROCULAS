@@ -1,40 +1,13 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import dynamic from 'next/dynamic';
 
-const Canvas = dynamic(() => import('@react-three/fiber').then((mod) => mod.Canvas), { ssr: false });
-const Sphere = dynamic(() => import('@react-three/drei').then((mod) => mod.Sphere), { ssr: false });
-const MeshDistortMaterial = dynamic(() => import('@react-three/drei').then((mod) => mod.MeshDistortMaterial), { ssr: false });
-const Float = dynamic(() => import('@react-three/drei').then((mod) => mod.Float), { ssr: false });
-
-function AnimatedSphere() {
-  const meshRef = useRef();
-
-  return (
-    <Float speed={2} rotationIntensity={1} floatIntensity={2}>
-      <Sphere args={[1, 100, 200]} scale={2}>
-        <MeshDistortMaterial
-          color="#3b82f6"
-          attach="material"
-          distort={0.4}
-          speed={2}
-          roughness={0.2}
-          metalness={0.8}
-        />
-      </Sphere>
-    </Float>
-  );
-}
+const ThreeScene = dynamic(() => import('@/components/ThreeScene'), { ssr: false });
 
 export default function CinematicHero() {
   return (
     <section className="hero" id="home" style={{ position: 'relative', overflow: 'hidden' }}>
-      <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 0, opacity: 0.7 }}>
-        <Canvas camera={{ position: [0, 0, 5], fov: 75 }}>
-          <ambientLight intensity={1.5} />
-          <directionalLight position={[10, 10, 5]} intensity={2} />
-          <pointLight position={[-10, -10, -5]} color="#8b5cf6" intensity={3} />
-          <AnimatedSphere />
-        </Canvas>
+      <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 0, opacity: 0.75 }}>
+        <ThreeScene />
       </div>
 
       <div className="wrap" style={{ position: 'relative', zIndex: 1 }}>
