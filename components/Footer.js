@@ -10,10 +10,10 @@ export default function Footer() {
           <div className="footer-col">
             <div className="logo" style={{ marginBottom: "14px" }}>
               <svg viewBox="0 0 32 32" fill="none">
-                <circle cx="16" cy="16" r="14" stroke="#e8eaef" strokeWidth="1.4" />
-                <circle cx="16" cy="16" r="9.5" stroke="#2f5fed" strokeWidth="1.4" strokeDasharray="2 4" />
-                <circle cx="16" cy="16" r="6" fill="#eef3ff" stroke="#2f5fed" strokeWidth="1.4" />
-                <text x="16" y="20" textAnchor="middle" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="9" fontWeight="800" fill="#10131a">N</text>
+                <circle cx="16" cy="16" r="14" stroke="var(--surface-border)" strokeWidth="1.4" />
+                <circle cx="16" cy="16" r="9.5" stroke="#3b82f6" strokeWidth="1.4" strokeDasharray="2 4" />
+                <circle cx="16" cy="16" r="6" fill="rgba(59, 130, 246, 0.2)" stroke="#3b82f6" strokeWidth="1.4" />
+                <text x="16" y="20" textAnchor="middle" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="9" fontWeight="800" fill="#ffffff">N</text>
               </svg>
               Neuroculas
             </div>

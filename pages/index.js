@@ -1,7 +1,7 @@
 import Head from "next/head";
 
 import Header from "@/components/Header";
-import Hero from "@/components/Hero";
+import CinematicHero from "@/components/CinematicHero";
 import Products from "@/components/Products";
 import Features from "@/components/Features";
 import Pricing from "@/components/Pricing";
@@ -344,7 +344,7 @@ export default function Home() {
       </Head>
 
       <Header />
-      <Hero />
+      <CinematicHero />
       <Products />
       <Features />
       <Pricing />

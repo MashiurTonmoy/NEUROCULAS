@@ -1,3 +1,6 @@
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import ScrollTrigger from "gsap/ScrollTrigger";
 import DashboardCustomizeIcon from "@mui/icons-material/DashboardCustomize";
 import CloudIcon from "@mui/icons-material/Cloud";
 import SecurityIcon from "@mui/icons-material/Security";
@@ -15,8 +18,33 @@ const FEATURES = [
 ];
 
 export default function Features() {
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        el.querySelectorAll(".feat"),
+        { opacity: 0, y: 30 },
+        {
+          opacity: 1,
+          y: 0,
+          stagger: 0.1,
+          scrollTrigger: {
+            trigger: el,
+            start: "top 80%",
+          },
+        }
+      );
+    }, el);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="bg-soft">
+    <section className="bg-soft" ref={containerRef}>
       <div className="wrap">
         <div className="section-head center">
           <div className="eyebrow" style={{ justifyContent: "center" }}>Why Neuroculas</div>

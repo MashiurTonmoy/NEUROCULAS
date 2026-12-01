@@ -1,3 +1,6 @@
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import ScrollTrigger from "gsap/ScrollTrigger";
 import RocketLaunchIcon from "@mui/icons-material/RocketLaunch";
 import SchoolIcon from "@mui/icons-material/School";
 import FactoryIcon from "@mui/icons-material/Factory";
@@ -52,6 +55,29 @@ const PRODUCTS = [
 ];
 
 export default function Products() {
+  const gridRef = useRef(null);
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    if (gridRef.current) {
+      gsap.fromTo(
+        gridRef.current.children,
+        { opacity: 0, y: 50 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          stagger: 0.1,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: gridRef.current,
+            start: "top 80%",
+          },
+        }
+      );
+    }
+  }, []);
+
   return (
     <section id="products">
       <div className="wrap">
@@ -60,7 +86,7 @@ export default function Products() {
           <h2>Software Built for How You Operate.</h2>
           <p>Eight focused offerings, one platform philosophy — simple, reliable, and scalable.</p>
         </div>
-        <div className="products-grid">
+        <div className="products-grid" ref={gridRef}>
           {PRODUCTS.map((p) => {
             const Icon = p.icon;
             return (
