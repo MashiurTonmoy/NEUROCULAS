@@ -33,14 +33,29 @@ export default function Contact() {
 
         <div className="about-visual" style={{ aspectRatio: "auto", height: "100%", minHeight: "420px" }}>
           <svg viewBox="0 0 320 320" width="100%" height="100%">
-            <rect x="40" y="60" width="240" height="170" rx="14" fill="#ffffff" stroke="#e8eaef" strokeWidth="1.4" />
-            <rect x="60" y="86" width="90" height="10" rx="5" fill="#eef3ff" />
-            <rect x="60" y="108" width="140" height="10" rx="5" fill="#f2f4f8" />
-            <rect x="60" y="130" width="120" height="10" rx="5" fill="#f2f4f8" />
-            <rect x="60" y="160" width="200" height="42" rx="10" fill="#eef3ff" stroke="#2f5fed" strokeWidth="1.2" />
-            <circle cx="230" cy="50" r="26" fill="#eef3ff" stroke="#2f5fed" strokeWidth="1.4" />
-            <path d="M220 50l7 7 13-14" fill="none" stroke="#2f5fed" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-            <circle cx="70" cy="250" r="18" fill="#f2f4f8" stroke="#e8eaef" strokeWidth="1.4" />
+            <defs>
+              <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#141a29" />
+                <stop offset="100%" stopColor="#0f131d" />
+              </linearGradient>
+              <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#3b82f6" />
+                <stop offset="100%" stopColor="#1d4ed8" />
+              </linearGradient>
+              <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="8" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+              </filter>
+            </defs>
+            <rect x="40" y="60" width="240" height="170" rx="16" fill="url(#cardGrad)" stroke="#1f273d" strokeWidth="1.5" />
+            <rect x="60" y="86" width="90" height="10" rx="5" fill="#3b82f6" fillOpacity="0.4" />
+            <rect x="60" y="108" width="140" height="10" rx="5" fill="#1e293b" />
+            <rect x="60" y="130" width="120" height="10" rx="5" fill="#1e293b" />
+            <rect x="60" y="160" width="200" height="42" rx="10" fill="url(#accentGrad)" />
+            <circle cx="230" cy="50" r="26" fill="#141a29" stroke="#3b82f6" strokeWidth="2" filter="url(#glow)" />
+            <path d="M220 50l7 7 13-14" fill="none" stroke="#60a5fa" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            <circle cx="70" cy="250" r="18" fill="#141a29" stroke="#1f273d" strokeWidth="1.5" />
+            <circle cx="260" cy="240" r="8" fill="#3b82f6" fillOpacity="0.3" />
           </svg>
         </div>
       </div>

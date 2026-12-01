@@ -25,11 +25,11 @@ export default function Header() {
       <nav>
         <a href="#home" className="logo">
           <svg viewBox="0 0 32 32" fill="none">
-            <circle cx="16" cy="16" r="14" stroke="#e8eaef" strokeWidth="1.4" />
-            <circle cx="16" cy="16" r="9.5" stroke="#2f5fed" strokeWidth="1.4" strokeDasharray="2 4" />
-            <circle cx="16" cy="16" r="6" fill="#eef3ff" stroke="#2f5fed" strokeWidth="1.4" />
-            <circle cx="27" cy="10" r="1.6" fill="#2f5fed" />
-            <text x="16" y="20" textAnchor="middle" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="9" fontWeight="800" fill="#10131a">N</text>
+            <circle cx="16" cy="16" r="14" stroke="var(--surface-border)" strokeWidth="1.4" />
+            <circle cx="16" cy="16" r="9.5" stroke="#3b82f6" strokeWidth="1.4" strokeDasharray="2 4" />
+            <circle cx="16" cy="16" r="6" fill="rgba(59, 130, 246, 0.2)" stroke="#3b82f6" strokeWidth="1.4" />
+            <circle cx="27" cy="10" r="1.6" fill="#60a5fa" />
+            <text x="16" y="20" textAnchor="middle" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="9" fontWeight="800" fill="#ffffff">N</text>
           </svg>
           Neuroculas
         </a>
@@ -65,8 +65,10 @@ export default function Header() {
               sx: {
                 mt: 1,
                 borderRadius: "14px",
-                border: "1px solid #e8eaef",
-                boxShadow: "0 24px 60px -20px rgba(16,19,26,.18)",
+                border: "1px solid var(--surface-border)",
+                backgroundColor: "#141a29",
+                color: "#f8fafc",
+                boxShadow: "0 24px 60px -20px rgba(0,0,0,.7)",
                 minWidth: 190,
               },
             }}
@@ -77,7 +79,17 @@ export default function Header() {
                 component="a"
                 href={link.href}
                 onClick={handleClose}
-                sx={{ fontSize: "14.5px", fontWeight: 500, py: 1.1, px: 2.2 }}
+                sx={{
+                  fontSize: "14.5px",
+                  fontWeight: 500,
+                  py: 1.1,
+                  px: 2.2,
+                  color: "#f8fafc",
+                  "&:hover": {
+                    backgroundColor: "rgba(59, 130, 246, 0.15)",
+                    color: "#60a5fa",
+                  },
+                }}
               >
                 {link.label}
               </MenuItem>

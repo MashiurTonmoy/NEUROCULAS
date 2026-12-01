@@ -20,7 +20,7 @@ export default function About() {
 
         <div className="about-visual">
           <div className="orbit-ring" style={{ width: "88%", height: "88%", position: "absolute", borderRadius: "50%", border: "1px solid var(--border)" }}></div>
-          <div className="orbit-ring" style={{ width: "62%", height: "62%", position: "absolute", borderRadius: "50%", border: "1px solid #c9d6fb" }}></div>
+          <div className="orbit-ring" style={{ width: "62%", height: "62%", position: "absolute", borderRadius: "50%", border: "1px solid rgba(59, 130, 246, 0.2)" }}></div>
 
           <div className="emblem">
             <div className="emblem-ring-outer"></div>
